@@ -4,6 +4,9 @@ const btnMinus = document.getElementById("minus");
 const btnReset = document.getElementById("reset");
 
 const value = +localStorage.getItem("counterValue")
+if (value === null) {
+    value = 0;
+}
 
 btnPlus.addEventListener("click", () => {
     value++;
@@ -23,6 +26,3 @@ btnReset.addEventListener("click", () => {
     localStorage.setItem("counterValue", value);
 });
 
-if (value === null) {
-    value = 0;
-}
